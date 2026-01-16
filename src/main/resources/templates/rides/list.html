@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Διαθέσιμες διαδρομές</title>
+</head>
+<body>
+
+<h2>Διαθέσιμες διαδρομές</h2>
+
+<a href="/rides/new">+ Νέα διαδρομή</a>
+<br><br>
+<a href="/bookings/my">Κρατήσεις</a>
+
+<br><br>
+
+<div th:if="${success}" th:text="${success}" style="color:green;"></div>
+<div th:if="${error}" th:text="${error}" style="color:red;"></div>
+
+<table border="1" cellpadding="6">
+    <thead>
+    <tr>
+        <th>Αφετηρία</th>
+        <th>Προορισμός</th>
+        <th>Ώρα αναχώρησης</th>
+        <th>Θέσεις διαθέσιμες</th>
+        <th>Ενέργεια</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="ride : ${rides}">
+        <td th:text="${ride.origin}">Athens</td>
+        <td th:text="${ride.destination}">Piraeus</td>
+        <td th:text="${ride.departureTime}">2026-01-12T10:00</td>
+        <td th:text="${ride.availableSeats}">3</td>
+
+        <td>
+            <form th:action="@{'/bookings/ride/' + ${ride.id}}" method="post">
+                <button type="submit" th:disabled="${ride.availableSeats <= 0}">
+                    Κράτηση
+                </button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
+

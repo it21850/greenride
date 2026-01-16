@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Νέα Διαδρομή - GreenRide</title>
+</head>
+<body>
+<h1>Δημιουργία νέας διαδρομής</h1>
+
+<form th:action="@{/rides}" th:object="${rideForm}" method="post">
+    <div>
+        <label>Αφετηρία:</label>
+        <input type="text" th:field="*{origin}" required>
+    </div>
+
+    <div>
+        <label>Προορισμός:</label>
+        <input type="text" th:field="*{destination}" required>
+    </div>
+
+    <div>
+        <label>Ημερομηνία αναχώρησης:</label>
+        <input type="date" th:field="*{departureDate}" required>
+    </div>
+
+    <div>
+        <label>Ώρα αναχώρησης:</label>
+        <input type="time" th:field="*{departureTime}" required>
+    </div>
+
+    <div>
+        <label>Συνολικές θέσεις:</label>
+        <input type="number" th:field="*{totalSeats}" min="1" required>
+    </div>
+
+    <div>
+        <button type="submit">Αποθήκευση</button>
+    </div>
+</form>
+
+<p><a th:href="@{/rides}">Πίσω στη λίστα διαδρομών</a></p>
+
+</body>
+</html>
